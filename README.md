@@ -5,7 +5,7 @@
 <div align="center">  
   <img src="https://shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=fff" alt="HTML" />
   <img src="https://shields.io/badge/CSS-639?logo=css&logoColor=fff" alt="CSS" />
-  <img src="https://img.shields.io/badge/JavaScript-yellow?logo=javascript&logoColor=fff" />
+  <img src="https://shields.io/badge/JavaScript-yellow?logo=javascript&logoColor=fff" alt="JavaScript" />
 </div>
 
 <div align="center">
@@ -14,85 +14,68 @@
   <a href="https://www.jnj.com/"><img src="./frontend/assets/images/icons/j&j-logo.png" alt="Johnson & Johnson (J&J)" height="26" valign="middle" /></a>&nbsp;&nbsp;<a href="https://www.einstein.br/"><img src="./frontend/assets/images/icons/einstein-logo.png" alt="Hospital Israelita Albert Einstein" height="26" valign="middle" /></a>&nbsp;&nbsp;<a href="https://soulcode.com/"><img src="./frontend/assets/images/icons/soulcode-logo.png" alt="SoulCode Academy" height="26" valign="middle" /></a>
 </div>
 
-# ![Ponte Saúde](./frontend/public/assets/aistudio/image_4c15481f.png) Project Name
-A responsive institutional/creative/professional page/application/service from company/portfolio to showcase a this and that, developed as part of the [program](link).
+# ![Ponte Saúde](./frontend/public/assets/aistudio/image_4c15481f.png) Ponte Saúde — Agenda de Exames e Exercício Kaonashi
 
-## <span style="display: flex; gap: 8px;"><img src="./frontend/assets/images/icons/person-icon.png"> Team 7
-| Name | Role | Linkedin | GitHub |
-| :---: | :---: | :---: | :---: |
-| Alex Furukawa | - |  [![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff)](linkedin.com/in/lexkawa/) | [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/dev-corvus/) |
-| Eliane Lunguinho | - | [![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff)](https://www.linkedin.com/in/SEU-LINKEDIN/) | [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/ElianeLunguinho) |
+Aplicação acadêmica e plano de resposta a incidentes e continuidade de negócios para explorar uma agenda clínica fictícia e conduzir um exercício tabletop de resposta a ransomware (*Kaonashi*) na **Rede Ponte Saúde**, desenvolvido na disciplina de **Cybersecurity** do **Programa 1000Devs — Talentos para o Bem** (Johnson & Johnson, Hospital Israelita Albert Einstein e SoulCode), sob orientação do **Prof. Rômulo Pereira de Almeida**.
 
-## ![target logo](./frontend/assets/images/icons/target-icon.png) Overview & Objectives
-
-* **Problem / Motivation:** Raise awareness about sustainable water usage through a clear, accessible, and structured web interface built from scratch.
-* **Scope:** A semantic, multi-section static web page developed as a practical team project for the DevMentors track within the Transforme-se initiative (Serasa Experian in partnership with Instituto PROA).
-* **Core Takeaways:** Mastered pure HTML5 semantic architecture, CSS3 styling techniques (Flexbox and Grid), responsive design patterns across screen sizes, and Git team collaboration workflows prior to introducing JavaScript.
+> **Uso educacional:** o sistema não executa nem detecta ransomware real e não deve receber dados reais de pacientes, credenciais ou documentos clínicos.
 
 ---
 
-## ![project logo](./frontend/assets/images/icons/feature-icon.png)Features
+## ![Ícone de alvo](./frontend/assets/images/icons/target-icon.png) Visão Geral e Objetivos
 
-* **Semantic Web Structure:** Built entirely with native HTML5 semantic tags (`header`, `nav`, `main`, `section`, `article`, `footer`) to ensure accessibility and clear document hierarchy.
-* **Responsive Layout:** Fluid layouts implemented using CSS Flexbox and media queries to adapt cleanly between mobile devices, tablets, and desktop displays.
-* **Styling & Visual Identity:** Cohesive color palette and typography centered around aquatic and environmental themes, utilizing CSS custom properties (variables) for consistent maintenance.
-* **Extra:** Add a favicon and hover effect on the button, fixed img spacing using `display: block`, footer and border-radius to the images `ul`.
+* **Problema / Motivação:** em uma rede de medicina diagnóstica com quatro unidades em São Paulo, a indisponibilidade do sistema de agendamento e a exposição ou cifragem de dados pessoais sensíveis de saúde atingem pacientes urgentes e exigem conformidade com a **LGPD** (Lei nº 13.709/2018) e a **Resolução CD/ANPD nº 15/2024** (prazo de três dias úteis para comunicação de incidente relevante).
+* **Escopo:** estruturar o plano defensivo em cinco etapas e apoiá-lo por aplicação web com agenda clínica fictícia, fila de contingência manual, autorização RBAC, preservação de evidências com hash SHA-256, ações corretivas e exercício de mesa (abertura às 07h30 e 4 rodadas até 11h00), sob política fixa de **não pagamento de resgate**.
+* **Principais Resultados:** fila manual de exames prioritários ativada em 30 minutos (dentro do RTO de 30 min para o processo 1), consulta em somente leitura liberada às 11h00 / T+3h a partir do backup íntegro de 02/12 às 22h00 (dentro do RTO de 4h e do RPO de 12h, descartando o snapshot de 06h00 contaminado às 05h42) e definição das quatro ações corretivas (`ACT-01` a `ACT-04`).
+
 ---
 
-## ![tool logo](./frontend/assets/images/icons/wrench-icon.png) 5. Tools & Technologies
+## ![Ícone de funcionalidades](./frontend/assets/images/icons/feature-icon.png) Funcionalidades
 
-| Category | Tools / Frameworks |
+* Agenda fictícia de exames organizada por unidade, com permissões por papel e subpapel.
+* Contas internas geridas por administradores, autenticação JWT, senhas com Argon2id e autorização RBAC verificada na API.
+* Painel para avançar rodadas (07h30, 08h00, 08h30, 09h15 e 11h00), registrar/aprovar decisões e acompanhar logs.
+* Fila de contingência manual com confirmação e conciliação de reservas após a retomada.
+* Critérios de retomada, evidências anexadas com validação de hash SHA-256 e ações corretivas.
+* Exportação da ata em Markdown/JSON e impressão pelo navegador.
+
+---
+
+## ![Ícone de ferramentas](./frontend/assets/images/icons/wrench-icon.png) Tecnologias e Ferramentas
+
+| Categoria | Ferramentas / Tecnologias |
 | :--- | :--- |
-| **Markup & Semantics** | HTML5 |
-| **Styling & Layout** | CSS3 (Flexbox, CSS Variables, Media Queries) |
-| **Design & Assets** | [Figma](https://www.figma.com/design/), [Google Fonts](https://fonts.google.com/specimen/) |
-| **Version Control & Collaboration** | [Git, GitHub](https://github.com/dev-corvus)|
-| **Code Editor** | Visual Studio Code |
-|  **Deployment & Build Tools:** | Vercel, GitHub Actions, Docker, Netlify |
+| **Frontend** | React, TypeScript, Vite e Tailwind CSS |
+| **API** | FastAPI, Pydantic e SQLAlchemy |
+| **Persistência** | PostgreSQL, migrações Alembic e SQLite nos testes (`pytest`) |
+| **Execução e Deploy** | Docker Compose, Git, GitHub, Visual Studio Code e Vercel |
+| **Normas e Guias** | NIST CSF 2.0, NIST SP 800-61 Rev. 3, NIST SP 800-84, ABNT NBR ISO/IEC 27001, 27035-1, ISO 22301, CISA #StopRansomware, CERT.br, LGPD e Resolução CD/ANPD nº 15/2024 |
 
 ---
 
-## ![folder logo](./frontend/assets/images/icons/folder-icon.png) 6. Project Structure
+## ![Ícone de pasta](./frontend/assets/images/icons/folder-icon.png) Estrutura do Projeto
 
 ```text
-├── assets/             # Renders, mockups and figures
-│   ├── images
-|   |      └── icons
-│   └── fonts
-├── data/               # Raw/cleaned data files or input text
-├── docs/               # Research write-ups, briefs, notes
-├── src/                # Implementation code, styles, notebooks
-└── README.md           # Project documentation
-```
-
----
-
-## ![book logo](./frontend/assets/images/icons/book-icon.png) 7. Reflection & Retrospective
-
-This section turns a generic project into a compelling case study.
-
-### What I Learnt
-* **Technical / Domain Knowledge:**
-  * Did you learn a new library, algorithm, statistical method, or design technique?
-  * *Example (Academic):* "Gained proficiency in adjusting for multi-class imbalance using focal loss rather than standard cross-entropy."
-  * *Example (Creative):* "Learned how to design variable font axes to dynamically adjust legibility based on container width."
-* **Process & Workflow:**
-  * What did you discover about your own planning, version control, or execution speed?
-
-### What I Would Have Done Differently
-* **Architecture & Scoping:**
-  * Where did you spend too much time? Which premature design or technical decisions created bottlenecks?
-* **Alternative Approaches:**
-  * If starting fresh today, what tool, model, or layout strategy would you use instead?
-* **Future Iterations:**
-  * Mention clear, prioritized next steps (e.g., adding accessibility audits, testing on an external dataset, introducing responsive mobile breakpoints).
-
----
-
-## ![project logo](./frontend/assets/images/icons/bookmark-icon.png) 9. Acknowledgements
-* Company & Company: For creating and supporting the Project educational program.
-* Challenge: Hands on Experience
-Team Collaborators: Recognition to all team members contributing to the project for collective effort on layout ideation, asset collection, and peer problem-solving.
+├── backend/
+│   ├── app/
+│   │   ├── api/            # Roteadores e endpoints (/api/v1)
+│   │   ├── core/           # Configuração, JWT, hash de senha, dependências e autorização
+│   │   ├── models/         # Tabelas SQLAlchemy
+│   │   ├── repositories/   # Leitura e gravação de dados persistidos
+│   │   ├── schemas/        # Validação Pydantic de entrada e saída
+│   │   ├── services/       # Regras de negócio, auth, exercício e evidências
+│   │   └── utils/          # Matriz de permissões (permissions.py)
+│   └── tests/              # Testes automatizados com pytest
+├── frontend/
+│   ├── assets/             # Imagens e ícones
+│   ├── public/             # Ativos públicos
+│   └── src/
+│       ├── app/            # Rotas e layout
+│       ├── contexts/       # Sessão e estado do exercício
+│       ├── data/           # Dados fictícios e configuração do cenário
+│       └── features/       # Telas por funcionalidade
+├── DOCUMENTACAO_SISTEMA.md
+└── README.md
 
 ## <span style="display: flex; align-items: center; gap: 8px;"><img src="./frontend/assets/images/icons/person-icon.png" height="24"> Team 7 — Equipe Técnica (Ponte Saúde)</span>
 
