@@ -3,79 +3,96 @@
 </p>
 
 <div align="center">  
-  <img src="https://img.shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=fff" alt="HTML" />
-  <img src="https://img.shields.io/badge/CSS-639?logo=css&logoColor=fff" alt="CSS" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?logo=javascript&logoColor=000" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/React-20232A.svg?logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/FastAPI-009688.svg?logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/PostgreSQL-316192.svg?logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=fff" alt="HTML" />
+  <img src="https://shields.io/badge/CSS-639?logo=css&logoColor=fff" alt="CSS" />
+  <img src="https://img.shields.io/badge/JavaScript-yellow?logo=javascript&logoColor=fff" />
 </div>
 
 <div align="center">
-  <img src="./frontend/assets/images/icons/1000devs-logo.png" alt="1000 Devs" height="50" />
+  <img src="./frontend/assets/images/icons/1000devs-logo.png" alt="1000 devs" height="50" valign="middle">
   <br>
-  <a href="https://www.jnj.com/"><img src="./frontend/assets/images/icons/j&j-logo.png" alt="Johnson & Johnson (J&J)" height="26" /></a>&nbsp;&nbsp;<a href="https://www.einstein.br/"><img src="./frontend/assets/images/icons/einstein-logo.png" alt="Hospital Israelita Albert Einstein" height="26" /></a>&nbsp;&nbsp;<a href="https://soulcode.com/"><img src="./frontend/assets/images/icons/soulcode-logo.png" alt="SoulCode Academy" height="26" /></a>
+  <a href="https://www.jnj.com/"><img src="./frontend/assets/images/icons/j&j-logo.png" alt="Johnson & Johnson (J&J)" height="26" valign="middle" /></a>&nbsp;&nbsp;<a href="https://www.einstein.br/"><img src="./frontend/assets/images/icons/einstein-logo.png" alt="Hospital Israelita Albert Einstein" height="26" valign="middle" /></a>&nbsp;&nbsp;<a href="https://soulcode.com/"><img src="./frontend/assets/images/icons/soulcode-logo.png" alt="SoulCode Academy" height="26" valign="middle" /></a>
 </div>
 
-# ![Ponte Saúde](./frontend/public/assets/aistudio/image_4c15481f.png) Ponte Saúde — Agenda Clínica e Simulador Tabletop de Resposta a Ransomware
+# ![Ponte Saúde](./frontend/public/assets/aistudio/image_4c15481f.png) Project Name
+A responsive institutional/creative/professional page/application/service from company/portfolio to showcase a this and that, developed as part of the [program](link).
 
-Aplicação web acadêmica e plano de resposta a incidentes e continuidade de negócios para um cenário simulado de ataque de ransomware (*Kaonashi*) na **Agenda de Exames** da **Rede Ponte Saúde** (rede fictícia de medicina diagnóstica com quatro unidades em São Paulo), desenvolvido na disciplina de **Cybersecurity** do **Programa 1000Devs — Talentos para o Bem** (Johnson & Johnson, Hospital Israelita Albert Einstein e SoulCode), sob orientação do **Prof. Rômulo Pereira de Almeida**.
+## <span style="display: flex; gap: 8px;"><img src="./frontend/assets/images/icons/person-icon.png"> Team 7
+| Name | Role | Linkedin | GitHub |
+| :---: | :---: | :---: | :---: |
+| Alex Furukawa | - |  [![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff)](linkedin.com/in/lexkawa/) | [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/dev-corvus/) |
+| Eliane Lunguinho | - | [![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff)](https://www.linkedin.com/in/SEU-LINKEDIN/) | [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/ElianeLunguinho) |
 
-> **Aviso importante:** este projeto é uma simulação educacional. Utilize exclusivamente dados fictícios. Não cadastre dados reais de pacientes, documentos clínicos, credenciais reais nem execute ações ofensivas ou testes em ambientes reais.
+## ![target logo](./frontend/assets/images/icons/target-icon.png) Overview & Objectives
 
----
-
-## ![Ícone de alvo](./frontend/assets/images/icons/target-icon.png) Visão Geral e Objetivos
-
-* **Problema / Motivação:** em uma rede de medicina diagnóstica, a indisponibilidade do sistema de agendamento e a exposição ou cifragem de dados sensíveis de saúde impactam diretamente pacientes urgentes/prioritários e exigem conformidade com a **LGPD** (Lei nº 13.709/2018) e a **Resolução CD/ANPD nº 15/2024** (prazo de três dias úteis para comunicação de incidente relevante).
-* **Escopo:** consolidar um plano defensivo estruturado em cinco etapas e apoiado por aplicação web com agenda clínica fictícia, fila de contingência manual, controle de acesso baseado em papéis (RBAC), preservação de evidências com hash SHA-256, ações corretivas e exercício de mesa (rodada de abertura às 07h30 e 4 rodadas até 11h00), seguindo política fixa de **não pagamento de resgate**.
-* **Principais Resultados:** ativação da fila manual de exames prioritários em 30 minutos (dentro do RTO de 30 min para o processo 1), retorno da consulta em somente leitura às 11h00 / T+3h a partir do backup íntegro das 22h00 do dia anterior (dentro do RTO de 4h e do RPO de 12h, após descartar o snapshot contaminado das 06h00) e definição de 4 ações corretivas (`ACT-01` a `ACT-04`).
-
----
-
-## ![Ícone de funcionalidades](./frontend/assets/images/icons/feature-icon.png) Funcionalidades
-
-* **Agenda e Contingência Clínica:** consulta, criação, reagendamento, cancelamento e confirmação manual de exames, com restrição de unicidade para horários ativos e fila de contingência manual para exames urgentes e prioritários conciliável após a retomada.
-* **Simulador Tabletop (Rodadas 0 a 4):** progressão das rodadas (07h30, 08h00, 08h30, 09h15 e 11h00), registro de decisões com responsável, justificativa e pendências, acompanhamento de critérios de recuperação e exportação de ata em **Markdown** e **JSON** (além de impressão/PDF via navegador).
-* **Autenticação, RBAC e Sessões:** autenticação via JWT (`HS256`) com sessão persistida no banco e token mantido apenas em memória no frontend, senhas com **Argon2id**, bloqueio temporário após tentativas inválidas, provisionamento inicial via CLI (`bootstrap-admin`) e autorização por papel/subpapel no backend.
-* **Evidências e Integridade:** upload e download de evidências (PDF, PNG, JPEG, TXT, LOG, CSV e JSON até 25 MB) em armazenamento privado com verificação de hash **SHA-256** e registro de metadados/auditoria.
+* **Problem / Motivation:** Raise awareness about sustainable water usage through a clear, accessible, and structured web interface built from scratch.
+* **Scope:** A semantic, multi-section static web page developed as a practical team project for the DevMentors track within the Transforme-se initiative (Serasa Experian in partnership with Instituto PROA).
+* **Core Takeaways:** Mastered pure HTML5 semantic architecture, CSS3 styling techniques (Flexbox and Grid), responsive design patterns across screen sizes, and Git team collaboration workflows prior to introducing JavaScript.
 
 ---
 
-## ![Ícone de ferramentas](./frontend/assets/images/icons/wrench-icon.png) Tecnologias e Ferramentas
+## ![project logo](./frontend/assets/images/icons/feature-icon.png)Features
 
-| Categoria | Ferramentas / Tecnologias |
+* **Semantic Web Structure:** Built entirely with native HTML5 semantic tags (`header`, `nav`, `main`, `section`, `article`, `footer`) to ensure accessibility and clear document hierarchy.
+* **Responsive Layout:** Fluid layouts implemented using CSS Flexbox and media queries to adapt cleanly between mobile devices, tablets, and desktop displays.
+* **Styling & Visual Identity:** Cohesive color palette and typography centered around aquatic and environmental themes, utilizing CSS custom properties (variables) for consistent maintenance.
+* **Extra:** Add a favicon and hover effect on the button, fixed img spacing using `display: block`, footer and border-radius to the images `ul`.
+---
+
+## ![tool logo](./frontend/assets/images/icons/wrench-icon.png) 5. Tools & Technologies
+
+| Category | Tools / Frameworks |
 | :--- | :--- |
-| **Frontend** | React, TypeScript, React Router, Vite, Tailwind CSS |
-| **Backend** | Python, FastAPI, SQLAlchemy, Alembic, `pwdlib` (Argon2id), JWT |
-| **Banco de Dados e Infra** | PostgreSQL, Docker Compose, SQLite (testes automatizados com `pytest`) |
-| **Referências Normativas** | NIST CSF 2.0, NIST SP 800-61 Rev. 3, NIST SP 800-84, ABNT NBR ISO/IEC 27001, 27035-1, ISO 22301, CISA #StopRansomware, CERT.br, LGPD e Resolução CD/ANPD nº 15/2024 |
-| **Versionamento e Deploy** | Git, GitHub, Visual Studio Code, Vercel |
+| **Markup & Semantics** | HTML5 |
+| **Styling & Layout** | CSS3 (Flexbox, CSS Variables, Media Queries) |
+| **Design & Assets** | [Figma](https://www.figma.com/design/), [Google Fonts](https://fonts.google.com/specimen/) |
+| **Version Control & Collaboration** | [Git, GitHub](https://github.com/dev-corvus)|
+| **Code Editor** | Visual Studio Code |
+|  **Deployment & Build Tools:** | Vercel, GitHub Actions, Docker, Netlify |
 
 ---
 
-## ![Ícone de pasta](./frontend/assets/images/icons/folder-icon.png) Estrutura do Projeto
+## ![folder logo](./frontend/assets/images/icons/folder-icon.png) 6. Project Structure
 
 ```text
-├── backend/
-│   ├── app/
-│   │   ├── api/            # Roteadores e endpoints (/api/v1)
-│   │   ├── core/           # Configurações, JWT, senhas, dependências e autorização
-│   │   ├── models/         # Modelos/tabelas SQLAlchemy
-│   │   ├── repositories/   # Acesso e persistência de dados
-│   │   ├── schemas/        # Schemas Pydantic de entrada e saída
-│   │   ├── services/       # Regras de negócio, auth, exercício e evidências
-│   │   └── utils/          # Matriz de permissões (permissions.py) e utilitários
-│   └── tests/              # Suíte de testes automatizados (pytest)
-├── frontend/
-│   ├── assets/             # Imagens e ícones
-│   └── src/
-│       ├── app/            # Rotas e layout
-│       ├── contexts/       # Sessão e estado do exercício
-│       ├── data/           # Dados fictícios e configuração do cenário
-│       └── features/       # Telas e fluxos da aplicação
-├── DOCUMENTACAO_SISTEMA.md
-└── README.md
+├── assets/             # Renders, mockups and figures
+│   ├── images
+|   |      └── icons
+│   └── fonts
+├── data/               # Raw/cleaned data files or input text
+├── docs/               # Research write-ups, briefs, notes
+├── src/                # Implementation code, styles, notebooks
+└── README.md           # Project documentation
+```
+
+---
+
+## ![book logo](./frontend/assets/images/icons/book-icon.png) 7. Reflection & Retrospective
+
+This section turns a generic project into a compelling case study.
+
+### What I Learnt
+* **Technical / Domain Knowledge:**
+  * Did you learn a new library, algorithm, statistical method, or design technique?
+  * *Example (Academic):* "Gained proficiency in adjusting for multi-class imbalance using focal loss rather than standard cross-entropy."
+  * *Example (Creative):* "Learned how to design variable font axes to dynamically adjust legibility based on container width."
+* **Process & Workflow:**
+  * What did you discover about your own planning, version control, or execution speed?
+
+### What I Would Have Done Differently
+* **Architecture & Scoping:**
+  * Where did you spend too much time? Which premature design or technical decisions created bottlenecks?
+* **Alternative Approaches:**
+  * If starting fresh today, what tool, model, or layout strategy would you use instead?
+* **Future Iterations:**
+  * Mention clear, prioritized next steps (e.g., adding accessibility audits, testing on an external dataset, introducing responsive mobile breakpoints).
+
+---
+
+## ![project logo](./frontend/assets/images/icons/bookmark-icon.png) 9. Acknowledgements
+* Company & Company: For creating and supporting the Project educational program.
+* Challenge: Hands on Experience
+Team Collaborators: Recognition to all team members contributing to the project for collective effort on layout ideation, asset collection, and peer problem-solving.
 
 ## <span style="display: flex; align-items: center; gap: 8px;"><img src="./frontend/assets/images/icons/person-icon.png" height="24"> Team 7 — Equipe Técnica (Ponte Saúde)</span>
 
