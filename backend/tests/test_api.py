@@ -256,6 +256,13 @@ def test_facilitator_can_log_in_and_start_without_exercise_role(
         "Authorization": f"Bearer {login.json()['access_token']}"
     }
 
+    initial_state = client.get(
+        "/api/v1/exercicios/estado",
+        headers=facilitator_headers,
+    )
+    assert initial_state.status_code == 200, initial_state.text
+    assert initial_state.json()["linhaTempo"][0]["horarioSimulado"] == "07h30"
+
     started = client.post(
         "/api/v1/exercicios/acoes",
         json={"action": "advance_round", "payload": {"rodada": 1}},
@@ -269,13 +276,13 @@ def test_facilitator_can_log_in_and_start_without_exercise_role(
         for event in timeline
     )
     assert any(
-        event["id"] == "TL-ROUND-1-1" and event["horarioSimulado"] == "08h00"
+        event["id"] == "TL-ROUND-1-1" and event["horarioSimulado"] == "07h58"
         for event in timeline
     )
     expected_round_times = (
-        (2, "12h00 (T+4h)", "10h50"),
-        (3, "20h00 (T+12h)", "20h05"),
-        (4, "08h00 (T+48h)", "08h05"),
+        (2, "08h30 (T+30min)", "08h17"),
+        (3, "09h15 (T+1h15)", "09h12"),
+        (4, "11h00 (T+3h)", "10h52"),
     )
     for round_number, expected_time, first_event_time in expected_round_times:
         advanced = client.post(
@@ -294,6 +301,21 @@ def test_facilitator_can_log_in_and_start_without_exercise_role(
             and event["horarioSimulado"] == first_event_time
             for event in advanced.json()["linhaTempo"]
         )
+    final_state = advanced.json()
+    timeline_times = [
+        event["horarioSimulado"][:5] for event in final_state["linhaTempo"]
+    ]
+    assert timeline_times == sorted(timeline_times)
+    assert any(
+        event["horarioSimulado"] == "08h32"
+        and event["titulo"] == "Bloqueio SMB realizado com atraso"
+        for event in final_state["linhaTempo"]
+    )
+    assert any(
+        event["horarioSimulado"] == "11h00"
+        and "T+3h" in event["descricao"]
+        for event in final_state["linhaTempo"]
+    )
 
 
 def test_authenticated_password_change_enforces_policy_and_revokes_other_sessions(
@@ -832,7 +854,7 @@ def test_documented_contingency_flow_is_available_to_attendance(client: TestClie
     facilitator_headers = {"Authorization": f"Bearer {facilitator['access_token']}"}
     assert client.post(
         "/api/v1/exercicios/acoes",
-        json={"action": "advance_round", "payload": {"rodada": 1}},
+        json={"action": "advance_round", "payload": {"rodada": 2}},
         headers=facilitator_headers,
     ).status_code == 200
     assert client.post(

@@ -127,7 +127,7 @@ export const PainelExercicioPage: React.FC = () => {
     { num: 0, rotulo: 'Preparação', hora: CONFIG_RODADAS[0].horario },
     { num: 1, rotulo: '1. Detecção', hora: CONFIG_RODADAS[1].horario },
     { num: 2, rotulo: '2. Impacto', hora: CONFIG_RODADAS[2].horario },
-    { num: 3, rotulo: '3. Backup', hora: CONFIG_RODADAS[3].horario },
+    { num: 3, rotulo: '3. Suspeita sobre backup', hora: CONFIG_RODADAS[3].horario },
     { num: 4, rotulo: '4. Retomada', hora: CONFIG_RODADAS[4].horario },
   ];
 
@@ -365,7 +365,7 @@ export const PainelExercicioPage: React.FC = () => {
                 </div>
                 <div className="mt-0.5 text-sm font-bold">
                   {rodadaAtual < 4
-                    ? 'Aguardando T+48h'
+                    ? 'Aguardando 11h00 · T+3h'
                     : validacaoConsultaRodada4
                     ? `Leitura liberada · ${pendentesConciliacao} pendente(s)`
                     : 'Aguarda validação'}
