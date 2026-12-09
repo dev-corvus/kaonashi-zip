@@ -53,30 +53,6 @@ Aplicação acadêmica e plano de resposta a incidentes e continuidade de negóc
 
 ---
 
-## ![Ícone de pasta](./frontend/assets/images/icons/folder-icon.png) Estrutura do Projeto
-
-```text
-├── backend/
-│   ├── app/
-│   │   ├── api/            # Roteadores e endpoints (/api/v1)
-│   │   ├── core/           # Configuração, JWT, hash de senha, dependências e autorização
-│   │   ├── models/         # Tabelas SQLAlchemy
-│   │   ├── repositories/   # Leitura e gravação de dados persistidos
-│   │   ├── schemas/        # Validação Pydantic de entrada e saída
-│   │   ├── services/       # Regras de negócio, auth, exercício e evidências
-│   │   └── utils/          # Matriz de permissões (permissions.py)
-│   └── tests/              # Testes automatizados com pytest
-├── frontend/
-│   ├── assets/             # Imagens e ícones
-│   ├── public/             # Ativos públicos
-│   └── src/
-│       ├── app/            # Rotas e layout
-│       ├── contexts/       # Sessão e estado do exercício
-│       ├── data/           # Dados fictícios e configuração do cenário
-│       └── features/       # Telas por funcionalidade
-├── DOCUMENTACAO_SISTEMA.md
-└── README.md
-
 ## <span style="display: flex; align-items: center; gap: 8px;"><img src="./frontend/assets/images/icons/person-icon.png" height="24"> Team 7 — Equipe Técnica (Ponte Saúde)</span>
 
 | Foto | Integrante | Papel & Atuação na Resposta (08h00–11h00) | LinkedIn | GitHub |
