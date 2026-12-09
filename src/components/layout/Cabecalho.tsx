@@ -79,6 +79,12 @@ export const Cabecalho: React.FC = () => {
           </Link>
 
           <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              to="/"
+              className="hidden sm:inline-flex items-center rounded-md border border-white/25 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20 whitespace-nowrap"
+            >
+              Suporte Técnico
+            </Link>
             <div
               className="flex items-center rounded-md bg-white/15 p-0.5"
               role="group"

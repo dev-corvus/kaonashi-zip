@@ -4,12 +4,12 @@ import { useAuth } from '../contexts/AuthContext';
 import { AgendamentoDetalhesPage } from '../features/agenda/AgendamentoDetalhesPage';
 import { AgendaListaPage } from '../features/agenda/AgendaListaPage';
 import { NovoAgendamentoPage } from '../features/agenda/NovoAgendamentoPage';
-import { CadastroPage } from '../features/auth/CadastroPage';
-import { LoginPage } from '../features/auth/LoginPage';
+import { AuthLayout } from '../features/auth/AuthLayout';
 import { ContingenciaPage } from '../features/contingencia/ContingenciaPage';
 import { AtaExercicioPage } from '../features/exercicio/AtaExercicioPage';
 import { LogsExercicioPage } from '../features/exercicio/LogsExercicioPage';
 import { PainelExercicioPage } from '../features/exercicio/PainelExercicioPage';
+import { SuporteTecnico } from '../suporte-tecnico/SuporteTecnico';
 import { Layout } from './Layout';
 
 const RotaProtegida: React.FC<{ children: React.ReactNode }> = ({
@@ -17,17 +17,25 @@ const RotaProtegida: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const { estaAutenticado } = useAuth();
   if (!estaAutenticado) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/" replace />;
   }
   return <>{children}</>;
 };
 
-export const AppRouter: React.FC = () => {
+export const AppRouter: React.FC<{ paginaInicial?: React.ReactNode }> = ({
+  paginaInicial,
+}) => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/cadastro" element={<CadastroPage />} />
+        <Route
+          path="/"
+          element={
+            <AuthLayout>{paginaInicial ?? <SuporteTecnico />}</AuthLayout>
+          }
+        />
+        <Route path="/login" element={<Navigate to="/" replace />} />
+        <Route path="/cadastro" element={<Navigate to="/" replace />} />
 
         <Route
           element={
@@ -36,7 +44,6 @@ export const AppRouter: React.FC = () => {
             </RotaProtegida>
           }
         >
-          <Route path="/" element={<Navigate to="/agenda" replace />} />
           <Route path="/agenda" element={<AgendaListaPage />} />
           <Route path="/agenda/novo" element={<NovoAgendamentoPage />} />
           <Route path="/agenda/:id" element={<AgendamentoDetalhesPage />} />
@@ -46,7 +53,7 @@ export const AppRouter: React.FC = () => {
           <Route path="/exercicio/ata" element={<AtaExercicioPage />} />
         </Route>
 
-        <Route path="*" element={<Navigate to="/agenda" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
