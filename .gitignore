@@ -1,9 +1,28 @@
-node_modules/
-build/
-dist/
-coverage/
-.DS_Store
-*.log
-.env*
+# Environment files may contain secrets; keep only the template.
+.env
+.env.*
 !.env.example
-.aistudio/
+
+# Python artifacts.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Frontend build and dependencies.
+node_modules/
+dist/
+build/
+coverage/
+
+# Runtime data and local files.
+backend/.data/
+*.log
+.DS_Store
+Thumbs.db
