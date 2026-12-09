@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     @classmethod
     def resolve_evidence_storage_dir(cls, value: str) -> str:
         if os.getenv("VERCEL") and value == ".data/evidence":
-            return "/tmp/ponte-saude/evidence"
+            return "/tmp/ponte_saude/evidence"
         return value
 
     @property
@@ -45,11 +45,11 @@ class Settings(BaseSettings):
         origins = [
             origin.strip() for origin in self.cors_origins.split(",") if origin.strip()
         ]
-        for env_key in (
+        for env_key in [
             "VERCEL_URL",
             "VERCEL_BRANCH_URL",
             "VERCEL_PROJECT_PRODUCTION_URL",
-        ):
+        ]:
             host = os.getenv(env_key, "").strip()
             if host:
                 origin = host if host.startswith("http") else f"https://{host}"
@@ -61,4 +61,3 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
-

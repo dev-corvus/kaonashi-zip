@@ -11,9 +11,9 @@ export const PAPEIS_INICIAIS: PapelEquipe[] = [
     focoPorRodada: {
       0: 'Alinhar prontidão da equipe antes do pico matinal.',
       1: 'Definir severidade crítica e autorizar contenção imediata.',
-      2: 'Aprovar contingência e comunicado às unidades afetadas.',
-      3: 'Decidir RPO/janela de restauração frente ao backup suspeito.',
-      4: 'Validar retorno gradual e fechamento da crise.',
+      2: 'Aprovar a contingência às 08h30 e registrar o atraso no bloqueio SMB.',
+      3: 'Decidir a restauração pela cópia íntegra das 22h00 dentro do RPO.',
+      4: 'Autorizar consulta somente leitura às 11h00 e acompanhar pendências.',
     },
   },
   {
@@ -25,10 +25,10 @@ export const PAPEIS_INICIAIS: PapelEquipe[] = [
     nomeIntegrante: 'Integrante 2 (SOC / CSIRT)',
     focoPorRodada: {
       0: 'Monitorar linha de base no EDR e autenticações.',
-      1: 'Triar alertas .kaonashi e preservar evidências nos logs.',
-      2: 'Rastrear movimento lateral para Centro e Jardins.',
-      3: 'Analisar IOCs no snapshot das 06h00 vs. 22h00.',
-      4: 'Confirmar erradicação antes de liberar leitura.',
+      1: 'Investigar o logon de svc_backup_sync e preservar os sinais .kaonashi.',
+      2: 'Correlacionar o movimento SMB que atingiu Centro e Jardins.',
+      3: 'Confirmar o loader no snapshot das 06h00 e validar o das 22h00.',
+      4: 'Confirmar varredura limpa antes de liberar consulta em leitura.',
     },
   },
   {
@@ -40,10 +40,10 @@ export const PAPEIS_INICIAIS: PapelEquipe[] = [
     nomeIntegrante: 'Integrante 3 (Infra / TI)',
     focoPorRodada: {
       0: 'Verificar saúde dos servidores e jobs de backup.',
-      1: 'Isolar VLAN clínica e revogar svc_backup_sync.',
-      2: 'Bloquear tráfego SMB lateral entre unidades.',
-      3: 'Auditar hashes e preparar restore da cópia íntegra.',
-      4: 'Subir leitura segura e estabilizar mensageria.',
+      1: 'Isolar a rede, revogar svc_backup_sync e preservar evidências.',
+      2: 'Conter SMB 445/TCP e isolar as quatro unidades conforme o impacto.',
+      3: 'Preservar o snapshot suspeito e preparar restauração das 22h00.',
+      4: 'Manter notificações isoladas até a rotação das chaves SMTP e API.',
     },
   },
   {
@@ -55,10 +55,10 @@ export const PAPEIS_INICIAIS: PapelEquipe[] = [
     nomeIntegrante: 'Integrante 4 (Continuidade)',
     focoPorRodada: {
       0: 'Acompanhar fluxo normal de atendimento.',
-      1: 'Orientar recepção e triar exames urgentes da manhã.',
-      2: 'Ativar fila compartilhada para exames prioritários.',
-      3: 'Mapear agendamentos realizados após o último backup limpo.',
-      4: 'Conciliar reservas manuais e confirmações aos pacientes.',
+      1: 'Orientar recepções e identificar exames prioritários represados.',
+      2: 'Ativar a fila manual até 08h30 e coordenar as quatro unidades.',
+      3: 'Mapear as 18 alterações posteriores ao backup das 22h00.',
+      4: 'Conciliar a fila antes de liberar novas reservas.',
     },
   },
   {
@@ -71,9 +71,9 @@ export const PAPEIS_INICIAIS: PapelEquipe[] = [
     focoPorRodada: {
       0: 'Manter matriz de dependências da Agenda.',
       1: 'Registrar detecção, riscos e decisões iniciais.',
-      2: 'Documentar impacto em duas unidades e pendências.',
-      3: 'Avaliar risco de reinfecção vs. perda de dados (RPO).',
-      4: 'Validar testes em leitura e fechar a Ata.',
+      2: 'Documentar o impacto em Centro e Jardins e o atraso SMB T+32.',
+      3: 'Registrar a perda de 10 horas e sua aderência ao RPO de 12 horas.',
+      4: 'Registrar consulta em leitura e pendências de conciliação e notificações.',
     },
   },
 ];

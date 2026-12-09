@@ -38,26 +38,6 @@ def _initial_state() -> dict[str, Any]:
         }
         for id_, patient, initials, exam, unit, date, time, priority in appointments
     ]
-    contingency = [
-        {
-            "id": "CTG-201", "pacienteId": "PAC-4901", "pacienteIniciais": "D.A.P.",
-            "exame": "Tomografia Computadorizada", "unidade": "Unidade Centro",
-            "data": "2026-12-03", "horario": "10:00", "prioridade": "Urgente",
-            "responsavelPapel": "continuidade", "responsavelNome": "Integrante 4 (Continuidade)",
-            "estadoReserva": "Solicitado", "marcadoParaConciliacao": True,
-            "observacoes": "Paciente em protocolo oncológico; aguarda retorno da recepção Centro.",
-            "criadoEm": "08:34",
-        },
-        {
-            "id": "CTG-202", "pacienteId": "PAC-4908", "pacienteIniciais": "S.M.R.",
-            "exame": "Ecocardiograma Doppler", "unidade": "Unidade Jardins",
-            "data": "2026-12-03", "horario": "11:00", "prioridade": "Prioritário",
-            "responsavelPapel": "continuidade", "responsavelNome": "Integrante 4 (Continuidade)",
-            "estadoReserva": "Confirmado com unidade", "marcadoParaConciliacao": True,
-            "observacoes": "Vaga confirmada por telefone com supervisão de enfermagem Jardins.",
-            "criadoEm": "08:41",
-        },
-    ]
     return {
         "rodadaAtual": 0,
         "servicos": {"consulta": "disponivel", "agendamento": "disponivel",
@@ -70,53 +50,29 @@ def _initial_state() -> dict[str, Any]:
             {"id": "grc", "nomeIntegrante": "Integrante 5 (Sistemas / GRC)"},
         ],
         "agendamentos": initial_appointments,
-        "filaContingencia": contingency,
+        "filaContingencia": [],
         "logsAuditoria": [],
         "evidenciasIds": [],
         "decisoes": {},
         "linhaTempo": [{
-            "id": "TL-001", "rodada": 0, "horarioSimulado": "07h59",
+            "id": "TL-001", "rodada": 0, "horarioSimulado": "07h30",
             "titulo": "Preparação — Operação normal",
-            "descricao": "Estado anterior ao primeiro sinal do incidente; nenhum dado real de paciente é usado no exercício.",
+            "descricao": "A central abre com a Agenda disponível; o exercício usa somente dados fictícios.",
             "tipo": "cenario",
         }],
         "acoesCorretivas": [
-            {"id": "ACT-01", "descricao": "Testar a restauração de A2 e A1 a partir da cópia imutável, medir o download e atualizar as metas.",
-             "papelResponsavel": "infra_ti", "prazo": "30 dias",
-             "formaVerificacao": "Exercício de restauração cronometrado com registro dos resultados.", "concluida": False},
-            {"id": "ACT-02", "descricao": "Retirar a conta de backup do domínio, exigir MFA e alertar exclusões de pontos de restauração.",
-             "papelResponsavel": "infra_ti", "prazo": "30 dias",
-             "formaVerificacao": "Revisão de identidade e teste de alerta para exclusão.", "concluida": False},
-            {"id": "ACT-03", "descricao": "Exigir MFA, conta nominal e sessão acompanhada em todo acesso remoto de fornecedor.",
-             "papelResponsavel": "soc_csirt", "prazo": "30 dias",
-             "formaVerificacao": "Revisão de acessos de fornecedores e evidência de MFA.", "concluida": False},
-            {"id": "ACT-04", "descricao": "Manter lista impressa de telefones do plantão e orientar a ligar primeiro, sem usar e-mail.",
-             "papelResponsavel": "soc_csirt", "prazo": "15 dias",
-             "formaVerificacao": "Simulação de acionamento fora do horário comercial.", "concluida": False},
-            {"id": "ACT-05", "descricao": "Criar grupo de mensagens fora do domínio com gerentes e central e testá-lo trimestralmente.",
-             "papelResponsavel": "ir_lead", "prazo": "15 dias",
-             "formaVerificacao": "Teste trimestral documentado de comunicação fora do domínio.", "concluida": False},
-            {"id": "ACT-06", "descricao": "Sinalizar o local do kit manual em cada unidade e conferir mensalmente.",
-             "papelResponsavel": "continuidade", "prazo": "15 dias",
-             "formaVerificacao": "Checklist mensal assinado pelas unidades.", "concluida": False},
-            {"id": "ACT-07", "descricao": "Treinar recepção e central na política de não pagamento e de não resposta ao atacante.",
-             "papelResponsavel": "ir_lead", "prazo": "30 dias",
-             "formaVerificacao": "Registro de treinamento e exercício de abordagem.", "concluida": False},
-            {"id": "ACT-08", "descricao": "Criar roteiro impresso para cadastro manual nos consoles de imagem.",
-             "papelResponsavel": "continuidade", "prazo": "30 dias",
-             "formaVerificacao": "Teste do roteiro com as equipes de imagem e gerentes.", "concluida": False},
-            {"id": "ACT-09", "descricao": "Revisar com o jurídico os modelos de nota de espera e comunicações à ANPD e aos titulares.",
-             "papelResponsavel": "grc", "prazo": "30 dias",
-             "formaVerificacao": "Modelos revisados e aprovados pelo jurídico.", "concluida": False},
-            {"id": "ACT-10", "descricao": "Ajustar a retenção de lembretes do A9 para 72 horas ou mais.",
-             "papelResponsavel": "continuidade", "prazo": "30 dias",
-             "formaVerificacao": "Evidência de retenção configurada e validada.", "concluida": False},
-            {"id": "ACT-11", "descricao": "Planejar reforço de equipe para a reconciliação após a retomada.",
-             "papelResponsavel": "ir_lead", "prazo": "60 dias",
-             "formaVerificacao": "Plano de escala e capacidade aprovado.", "concluida": False},
-            {"id": "ACT-12", "descricao": "Segmentar a rede entre unidades.",
-             "papelResponsavel": "soc_csirt", "prazo": "90 dias",
-             "formaVerificacao": "Teste de conectividade confirmando a segmentação planejada.", "concluida": False},
+            {"id": "ACT-01", "descricao": "Implantar MFA obrigatório na VPN e restringir o logon interativo da conta svc_backup_sync.",
+             "papelResponsavel": "infra_ti", "prazo": "10/12/2026",
+             "formaVerificacao": "Auditoria das políticas no AD e teste de bloqueio de acesso sem MFA.", "concluida": False},
+            {"id": "ACT-02", "descricao": "Criar regra de bloqueio automático no EDR para exclusão de cópias de sombra por vssadmin.",
+             "papelResponsavel": "soc_csirt", "prazo": "08/12/2026",
+             "formaVerificacao": "Simulação controlada em host de homologação e registro do bloqueio no SIEM.", "concluida": False},
+            {"id": "ACT-03", "descricao": "Formalizar protocolo impresso e digital para conciliação da fila entre recepção e central.",
+             "papelResponsavel": "continuidade", "prazo": "15/12/2026",
+             "formaVerificacao": "Teste simulado de conciliação com as unidades Centro e Jardins.", "concluida": False},
+            {"id": "ACT-04", "descricao": "Bloquear SMB (445/TCP) entre datacenter e unidades por padrão e inventariar todas as estações com acesso ao domínio.",
+             "papelResponsavel": "infra_ti", "prazo": "17/12/2026",
+             "formaVerificacao": "Teste de conexão SMB a partir de SRV-AGD-01 e conferência do inventário com o AD.", "concluida": False},
         ],
         "validacaoConsultaRodada4": False,
         "criteriosRetomada": {
@@ -134,70 +90,63 @@ def _initial_state() -> dict[str, Any]:
 
 
 ROUND_TIMES = {
-    0: "07h59",
+    0: "07h30",
     1: "08h00 (T+0)",
-    2: "12h00 (T+4h)",
-    3: "20h00 (T+12h)",
-    4: "08h00 (T+48h)",
+    2: "08h30 (T+30min)",
+    3: "09h15 (T+1h15)",
+    4: "11h00 (T+3h)",
 }
 
 ROUND_SCENARIO_EVENTS: dict[int, list[tuple[str, str, str]]] = {
     1: [
-        ("08h00", "Primeiro sinal: nota de resgate e arquivos cifrados", "A recepção identifica a nota; o plantão confirma arquivos alterados em A1/A2, alertas do EDR e contato com prazo de 72 horas."),
-        ("08h18", "Incidente confirmado como S1", "Dois sinais decisivos atingem ativos críticos; o Coordenador confirma e classifica o incidente."),
-        ("08h25", "Sala de crise acionada", "O Líder convoca o comitê e estabelece canal fora do domínio comprometido."),
-        ("08h50", "Contingência manual ativada", "Kits são retirados nas seis unidades; o atendimento prioritário passa ao fluxo manual."),
-        ("09h00", "Registro LGPD aberto", "A DPO inicia a avaliação de risco; o contato do atacante é preservado sem resposta."),
+        ("07h58", "Logon interativo da conta de backup", "A conta svc_backup_sync usa token legado sem MFA para acessar SRV-AGD-01 a partir da estação ADM-TEMP-09."),
+        ("08h00", "Agenda indisponível e ransomware identificado", "A Agenda é cifrada; consulta, criação de reservas e notificações ficam indisponíveis. A nota de resgate é preservada."),
+        ("08h20", "Incidente classificado como S1", "A IR Lead mantém a severidade S1, aciona o comitê e inicia o registro do incidente fora do domínio comprometido."),
     ],
     2: [
-        ("10h50", "Criptografia alcança outra unidade", "Estações de Betim são afetadas; o RIS fica indisponível e os tomógrafos perdem a worklist."),
-        ("11h10", "Primeiro P1 agendado manualmente", "O Diretor Técnico Médico aprova a lista P1; o primeiro atendimento ocorre dentro do RTO de quatro horas."),
-        ("11h40", "Exfiltração tratada como confirmada", "A publicação de registros fictícios exige iniciar rascunhos para a ANPD e titulares."),
-        ("11h50", "Comunicação externa em rascunho", "O Líder aprova nota de espera e porta-voz único; nenhuma mensagem é enviada pelo sistema."),
-        ("12h00", "Vagas SUS mantidas como P3", "A regulação é avisada; P4 das próximas 72 horas é remarcado."),
+        ("08h17", "Movimento lateral por SMB detectado", "O firewall registra tráfego SMB (445/TCP) de SRV-AGD-01 para as aplicações das unidades Centro e Jardins; a meta era bloquear até 08h15."),
+        ("08h26", "Centro e Jardins atingidas", "Os dois endpoints exibem a extensão .kaonashi; Pinheiros e Santana são isoladas preventivamente."),
+        ("08h30", "Contingência manual ativada", "A fila manual para exames prioritários é ativada 30 minutos após a detecção, dentro do RTO de 30 minutos."),
+        ("08h32", "Bloqueio SMB realizado com atraso", "O bloqueio ocorre em T+32 min, 17 minutos após a meta de T+15 min e depois da criptografia em Centro e Jardins."),
+        ("08h33", "Endpoints das unidades isolados", "UNID-CEN-APP01 e UNID-JRD-APP02 são isoladas; Pinheiros e Santana permanecem em isolamento preventivo."),
+        ("08h45", "Orientação enviada às recepções", "Centro e Jardins recebem instruções para etiquetas manuais e confirmação por telefone."),
+        ("08h34", "Solicitação prioritária CTG-201 registrada", "Exame urgente da Unidade Centro entra na fila manual para conciliação."),
+        ("08h41", "Vaga prioritária CTG-202 confirmada", "A Unidade Jardins confirma a vaga por telefone antes de avisar a paciente."),
     ],
     3: [
-        ("20h05", "Acesso inicial atribuído à VPN de fornecedor", "A investigação confirma a credencial sem MFA como vetor; a severidade S1 é mantida."),
-        ("20h10", "Backup local descartado para restauração", "Exclusões de pontos de restauração são tratadas como evidência; o appliance sai do plano de recuperação."),
-        ("20h20", "Cópia imutável anterior à intrusão selecionada", "A restauração usa a cópia anterior à entrada do atacante; o intervalo perdido será reconciliado."),
-        ("20h40", "Download da cópia imutável iniciado", "A2 e depois A1 serão restaurados em rede isolada; a estimativa passa de seis para 14 horas."),
-        ("21h00", "Contingência manual estendida", "A previsão de retomada do PonteAgenda passa de T+48h para T+56h; o prazo do atacante não altera o plano."),
+        ("09h12", "Alerta do backup das 06h00 investigado", "O alerta de escrita em staging não foi analisado antes; o snapshot das 06h00 é preservado para investigação."),
+        ("09h14", "Snapshot das 22h00 validado", "A cópia de 02/12 às 22h00 tem hash íntegro e varredura limpa; é anterior ao acesso inicial das 02h18."),
+        ("09h15", "Backup suspeito e severidade S1", "O snapshot das 06h00 é retirado do plano de restauração e preservado como evidência."),
+        ("09h22", "Cópias comparadas", "A equipe compara os snapshots das 06h00 e das 22h00 e seleciona a cópia íntegra das 22h00."),
+        ("09h35", "Restauração em quarentena iniciada", "A restauração usa a cópia íntegra de 02/12 às 22h00; a perda estimada de 10 horas está dentro do RPO de 12 horas."),
+        ("09h45", "Alterações pós-backup mapeadas", "Os 18 agendamentos ou alterações feitos depois das 22h00 são registrados para conciliação com a fila manual."),
     ],
     4: [
-        ("08h05", "AD limpo liberado após validação", "A identidade é reconstruída, krbtgt redefinido duas vezes e a segunda onda de credenciais é iniciada."),
-        ("08h20", "Divergências de agenda explicadas", "Três de 50 registros diferem por serem posteriores ao ponto de restauração; o teste é aprovado com justificativa."),
-        ("08h35", "Acesso remoto de fornecedor condicionado", "RIS/PACS exige MFA, conta nominal, janela aprovada e sessão acompanhada."),
-        ("08h40", "Reconexão de estações antigas negada", "O ambiente deve ser reconstruído; não se limpa e reutiliza uma máquina cifrada."),
-        ("12h00", "Banco da agenda liberado em T+52h", "A liberação depende dos testes de integridade e da aprovação técnica e de negócio."),
-        ("16h00", "PonteAgenda liberado para a central em T+56h", "O retorno é gradual, com monitoração reforçada por 24 horas."),
-        ("16h20", "Reconciliação manual iniciada", "Formulários são lançados com dupla conferência de P1 e P2; a contingência só termina após conciliar todos."),
+        ("10h52", "Restauração limpa concluída em quarentena", "A cópia das 22h00 passa pela varredura e permanece em modo somente leitura até a validação."),
+        ("10h59", "Notificações seguem isoladas", "O gateway aguarda a rotação das chaves SMTP e API; não se reativam notificações antes da validação."),
+        ("11h00", "Consulta liberada em somente leitura", "A liberação ocorre em T+3h, dentro do RTO de 4 horas. A criação de reservas aguarda a conciliação da fila de contingência."),
     ],
 }
 
 SCENARIO_LOGS: list[dict[str, Any]] = [
-    {"id": "LOG-101", "rodada": 1, "timestamp": "08h00", "fonte": "Aplicação/Agenda", "severidade": "Crítico", "hostOuServico": "A1 / A2", "unidade": "Unidade Contagem", "resumo": "Recepção relata nota de resgate e arquivos que não abrem.", "detalheTecnico": "Sinal decisivo reportado às 08h00; estação isolada sem desligamento.", "atorOuConta": "Recepção", "papeisRelacionados": ["continuidade", "soc_csirt"]},
-    {"id": "LOG-102", "rodada": 1, "timestamp": "08h18", "fonte": "EDR/SIEM", "severidade": "Crítico", "hostOuServico": "Ativos críticos", "unidade": "Datacenter da sede", "resumo": "Criptografia confirmada e severidade classificada como S1.", "detalheTecnico": "Dois sinais decisivos em ativos de criticidade 1; incidente confirmado pelo Coordenador.", "atorOuConta": "Coordenador do incidente", "papeisRelacionados": ["soc_csirt", "ir_lead"]},
-    {"id": "LOG-103", "rodada": 1, "timestamp": "08h30", "fonte": "Backup/VSS", "severidade": "Alerta", "hostOuServico": "Appliance de backup", "unidade": "Datacenter da sede", "resumo": "Backup local desconectado e cópia imutável confirmada.", "detalheTecnico": "Jobs suspensos; a integridade do backup local permanece sob investigação.", "atorOuConta": "Infraestrutura e TI", "papeisRelacionados": ["infra_ti"]},
-    {"id": "LOG-104", "rodada": 1, "timestamp": "08h35", "fonte": "Rede/AD", "severidade": "Alerta", "hostOuServico": "Active Directory", "unidade": "Datacenter da sede", "resumo": "Logs de segurança copiados para mídia fora do domínio.", "detalheTecnico": "A retenção disponível é inferior ao período estimado de presença do atacante.", "atorOuConta": "Segurança", "papeisRelacionados": ["soc_csirt", "infra_ti"]},
-    {"id": "LOG-105", "rodada": 1, "timestamp": "08h50", "fonte": "Aplicação/Agenda", "severidade": "Alerta", "hostOuServico": "Fila clínica manual", "unidade": "Seis unidades", "resumo": "Líder ativa a contingência manual.", "detalheTecnico": "Kits impressos distribuídos; nenhum dado real de paciente é usado no exercício.", "atorOuConta": "Líder do comitê", "papeisRelacionados": ["ir_lead", "continuidade"]},
-    {"id": "LOG-106", "rodada": 1, "timestamp": "09h00", "fonte": "Auditoria", "severidade": "Alerta", "hostOuServico": "Registro LGPD", "unidade": "Gestão", "resumo": "DPO abre o registro de incidente e inicia avaliação de risco.", "detalheTecnico": "Rascunhos de comunicação são preparados; nenhuma comunicação é enviada pela simulação.", "atorOuConta": "DPO", "papeisRelacionados": ["grc", "ir_lead"]},
-    {"id": "LOG-201", "rodada": 2, "timestamp": "10h50", "fonte": "EDR/SIEM", "severidade": "Crítico", "hostOuServico": "RIS / estações", "unidade": "Betim", "resumo": "Novas estações são afetadas e a worklist do RIS fica indisponível.", "detalheTecnico": "A propagação exige ampliar o isolamento; equipamentos médicos permanecem isolados.", "atorOuConta": "Infraestrutura e TI", "papeisRelacionados": ["soc_csirt", "infra_ti", "continuidade"]},
-    {"id": "LOG-202", "rodada": 2, "timestamp": "11h10", "fonte": "Aplicação/Agenda", "severidade": "Alerta", "hostOuServico": "Fila clínica manual", "unidade": "Central", "resumo": "Primeiro exame P1 é agendado manualmente dentro do RTO.", "detalheTecnico": "A lista P1 foi aprovada pelo Diretor Técnico Médico; marco em T+3h10.", "atorOuConta": "Diretor Técnico Médico", "papeisRelacionados": ["continuidade", "ir_lead"]},
-    {"id": "LOG-203", "rodada": 2, "timestamp": "11h40", "fonte": "Auditoria", "severidade": "Crítico", "hostOuServico": "Exposição de dados", "unidade": "Externa", "resumo": "Exfiltração passa a ser tratada como confirmada.", "detalheTecnico": "A publicação simulada de registros inicia a avaliação LGPD e rascunhos de comunicação.", "atorOuConta": "DPO", "papeisRelacionados": ["grc", "ir_lead"]},
-    {"id": "LOG-204", "rodada": 2, "timestamp": "11h50", "fonte": "Auditoria", "severidade": "Alerta", "hostOuServico": "Comunicação externa", "unidade": "Gestão", "resumo": "Nota de espera preparada e porta-voz único definido.", "detalheTecnico": "Conteúdo permanece como rascunho; não há envio nem negociação com o atacante.", "atorOuConta": "Líder do comitê", "papeisRelacionados": ["ir_lead", "grc"]},
-    {"id": "LOG-205", "rodada": 2, "timestamp": "12h00", "fonte": "Aplicação/Agenda", "severidade": "Info", "hostOuServico": "Regulação SUS", "unidade": "Central", "resumo": "Vagas SUS do dia mantidas como P3 e P4 remarcados.", "detalheTecnico": "A central preserva as vagas reguladas e libera capacidade para pacientes prioritários.", "atorOuConta": "Coordenação de atendimento", "papeisRelacionados": ["continuidade"]},
-    {"id": "LOG-301", "rodada": 3, "timestamp": "20h05", "fonte": "Rede/AD", "severidade": "Crítico", "hostOuServico": "VPN de fornecedor", "unidade": "Acesso remoto", "resumo": "Investigação confirma a credencial de fornecedor sem MFA como vetor.", "detalheTecnico": "A entrada ocorreu onze dias antes da descoberta; severidade S1 mantida.", "atorOuConta": "Coordenador do incidente", "papeisRelacionados": ["soc_csirt", "infra_ti"]},
-    {"id": "LOG-302", "rodada": 3, "timestamp": "20h10", "fonte": "Backup/VSS", "severidade": "Crítico", "hostOuServico": "Appliance local", "unidade": "Datacenter da sede", "resumo": "Três backups locais mais recentes são considerados comprometidos.", "detalheTecnico": "Exclusões de pontos de restauração levam o appliance a ser preservado como evidência.", "atorOuConta": "Infraestrutura e TI", "papeisRelacionados": ["infra_ti", "soc_csirt"]},
-    {"id": "LOG-303", "rodada": 3, "timestamp": "20h20", "fonte": "Backup/VSS", "severidade": "Alerta", "hostOuServico": "Cópia imutável", "unidade": "Nuvem", "resumo": "Ponto anterior à intrusão escolhido para restauração isolada.", "detalheTecnico": "A decisão reconhece lacuna potencial de doze dias e requer reconciliação.", "atorOuConta": "Coordenador do incidente", "papeisRelacionados": ["soc_csirt", "infra_ti", "continuidade"]},
-    {"id": "LOG-304", "rodada": 3, "timestamp": "20h40", "fonte": "Backup/VSS", "severidade": "Alerta", "hostOuServico": "A2 e A1", "unidade": "Rede isolada", "resumo": "Download da cópia imutável iniciado; estimativa sobe para 14 horas.", "detalheTecnico": "A restauração ocorre em rede isolada, primeiro A2 e depois A1.", "atorOuConta": "Infraestrutura e TI", "papeisRelacionados": ["infra_ti"]},
-    {"id": "LOG-305", "rodada": 3, "timestamp": "21h00", "fonte": "Auditoria", "severidade": "Info", "hostOuServico": "Plano de continuidade", "unidade": "Central", "resumo": "Operação manual estendida e previsão de retorno alterada para T+56h.", "detalheTecnico": "O prazo reduzido pelo atacante não altera a política de não pagamento.", "atorOuConta": "Líder do comitê", "papeisRelacionados": ["ir_lead", "continuidade"]},
-    {"id": "LOG-401", "rodada": 4, "timestamp": "08h05", "fonte": "Rede/AD", "severidade": "Info", "hostOuServico": "Active Directory", "unidade": "Datacenter da sede", "resumo": "AD reconstruído liberado após validação técnica e autorização do Líder.", "detalheTecnico": "Krbtgt redefinido duas vezes; segunda onda de credenciais iniciada.", "atorOuConta": "Coordenador do incidente", "papeisRelacionados": ["soc_csirt", "infra_ti", "ir_lead"]},
-    {"id": "LOG-402", "rodada": 4, "timestamp": "08h20", "fonte": "Aplicação/Agenda", "severidade": "Alerta", "hostOuServico": "Banco da agenda", "unidade": "Central", "resumo": "Três de 50 divergências são explicadas por registros posteriores ao backup.", "detalheTecnico": "A divergência é documentada e o teste é aprovado sem pular critérios.", "atorOuConta": "Coordenação da central", "papeisRelacionados": ["continuidade", "grc"]},
-    {"id": "LOG-403", "rodada": 4, "timestamp": "08h35", "fonte": "Auditoria", "severidade": "Info", "hostOuServico": "Acesso remoto RIS/PACS", "unidade": "Fornecedor", "resumo": "Reconexão condicionada a MFA, conta nominal e sessão acompanhada.", "detalheTecnico": "A janela deve ser aprovada e o acesso monitorado.", "atorOuConta": "Coordenador do incidente", "papeisRelacionados": ["soc_csirt", "infra_ti"]},
-    {"id": "LOG-404", "rodada": 4, "timestamp": "08h40", "fonte": "Auditoria", "severidade": "Info", "hostOuServico": "Estações antigas", "unidade": "Unidades clínicas", "resumo": "Pedido para religar estações antigas é negado.", "detalheTecnico": "Equipamentos cifrados não são limpos e reutilizados; a reconstrução é mantida.", "atorOuConta": "Líder de TI", "papeisRelacionados": ["infra_ti", "ir_lead"]},
-    {"id": "LOG-405", "rodada": 4, "timestamp": "12h00", "fonte": "Aplicação/Agenda", "severidade": "Info", "hostOuServico": "Banco da agenda", "unidade": "Central", "resumo": "Banco liberado em T+52h após os oito testes de integridade.", "detalheTecnico": "Liberação depende de critérios técnicos e aprovação de negócio.", "atorOuConta": "Coordenador e Líder", "papeisRelacionados": ["soc_csirt", "ir_lead", "grc"]},
-    {"id": "LOG-406", "rodada": 4, "timestamp": "16h00", "fonte": "Aplicação/Agenda", "severidade": "Info", "hostOuServico": "PonteAgenda", "unidade": "Central", "resumo": "PonteAgenda liberado para a central em T+56h.", "detalheTecnico": "Retomada gradual com monitoração reforçada por 24 horas.", "atorOuConta": "Líder do comitê", "papeisRelacionados": ["ir_lead", "infra_ti"]},
-    {"id": "LOG-407", "rodada": 4, "timestamp": "16h20", "fonte": "Aplicação/Agenda", "severidade": "Info", "hostOuServico": "Fila de contingência", "unidade": "Central", "resumo": "Reconciliação iniciada com dupla conferência de P1 e P2.", "detalheTecnico": "A contingência só termina após lançamento e conferência de todos os formulários.", "atorOuConta": "Coordenação da central", "papeisRelacionados": ["continuidade"]},
+    {"id": "LOG-001", "rodada": 0, "timestamp": "07h30", "fonte": "Backup/VSS", "severidade": "Alerta", "hostOuServico": "Job do snapshot das 06h00", "unidade": "Datacenter", "resumo": "Job das 06h00 concluído com alerta de escrita em staging.", "detalheTecnico": "A Agenda está saudável; o alerta do backup ainda não foi investigado.", "atorOuConta": "Monitoramento", "papeisRelacionados": ["infra_ti", "soc_csirt"]},
+    {"id": "LOG-101", "rodada": 1, "timestamp": "07h58", "fonte": "Rede/AD", "severidade": "Crítico", "hostOuServico": "SRV-AGD-01", "unidade": "Datacenter", "resumo": "svc_backup_sync faz logon interativo a partir de ADM-TEMP-09.", "detalheTecnico": "Conta de serviço usa token legado de VPN sem MFA.", "atorOuConta": "svc_backup_sync", "papeisRelacionados": ["soc_csirt", "infra_ti"]},
+    {"id": "LOG-102", "rodada": 1, "timestamp": "08h00", "fonte": "Aplicação/Agenda", "severidade": "Crítico", "hostOuServico": "SRV-AGD-01 / Agenda", "unidade": "Central", "resumo": "Agenda exibe Sistema indisponível e a nota LEIA_KAONASHI.txt é localizada.", "detalheTecnico": "Arquivos foram cifrados; consulta, criação de reservas e notificações ficam indisponíveis.", "atorOuConta": "Recepção", "papeisRelacionados": ["continuidade", "soc_csirt"]},
+    {"id": "LOG-103", "rodada": 1, "timestamp": "08h20", "fonte": "Auditoria", "severidade": "Crítico", "hostOuServico": "Sala de crise S1", "unidade": "Gestão", "resumo": "Incidente classificado como S1 e comitê acionado.", "detalheTecnico": "Canal de coordenação fora do domínio comprometido; comunicação externa permanece em rascunho.", "atorOuConta": "IR Lead", "papeisRelacionados": ["ir_lead", "grc"]},
+    {"id": "LOG-201", "rodada": 2, "timestamp": "08h17", "fonte": "Rede/AD", "severidade": "Crítico", "hostOuServico": "SMB 445/TCP", "unidade": "Centro e Jardins", "resumo": "Firewall registra movimento lateral a partir de SRV-AGD-01.", "detalheTecnico": "A meta de bloqueio era 08h15 (T+15 min); o bloqueio efetivo ocorre às 08h32.", "atorOuConta": "Firewall", "papeisRelacionados": ["soc_csirt", "infra_ti"]},
+    {"id": "LOG-202", "rodada": 2, "timestamp": "08h26", "fonte": "EDR/SIEM", "severidade": "Crítico", "hostOuServico": "UNID-CEN-APP01 / UNID-JRD-APP02", "unidade": "Centro e Jardins", "resumo": "Endpoints das duas unidades exibem a extensão .kaonashi.", "detalheTecnico": "Pinheiros e Santana são isoladas preventivamente; Centro e Jardins já foram atingidas.", "atorOuConta": "EDR", "papeisRelacionados": ["soc_csirt", "infra_ti"]},
+    {"id": "LOG-203", "rodada": 2, "timestamp": "08h30", "fonte": "Aplicação/Agenda", "severidade": "Alerta", "hostOuServico": "Fila de contingência", "unidade": "Quatro unidades", "resumo": "Contingência manual ativada para exames prioritários.", "detalheTecnico": "Ativação em T+30 min, dentro do RTO de 30 minutos; três exames prioritários estão represados.", "atorOuConta": "IR Lead e Continuidade", "papeisRelacionados": ["ir_lead", "continuidade"]},
+    {"id": "LOG-204", "rodada": 2, "timestamp": "08h32", "fonte": "Rede/AD", "severidade": "Alerta", "hostOuServico": "SMB 445/TCP", "unidade": "Datacenter e unidades", "resumo": "Tráfego SMB bloqueado após o prazo de T+15 min.", "detalheTecnico": "Bloqueio em T+32 min; a contenção tardia permitiu a criptografia em Centro e Jardins.", "atorOuConta": "Infra / TI", "papeisRelacionados": ["infra_ti", "soc_csirt"]},
+    {"id": "LOG-205", "rodada": 2, "timestamp": "08h33", "fonte": "Rede/AD", "severidade": "Info", "hostOuServico": "Aplicações das unidades", "unidade": "Quatro unidades", "resumo": "Centro e Jardins isoladas; Pinheiros e Santana seguem isoladas por precaução.", "detalheTecnico": "As duas primeiras unidades sofreram criptografia; as demais foram contidas preventivamente.", "atorOuConta": "Infra / TI", "papeisRelacionados": ["infra_ti", "continuidade"]},
+    {"id": "LOG-301", "rodada": 3, "timestamp": "09h12", "fonte": "Backup/VSS", "severidade": "Alerta", "hostOuServico": "Snapshot das 06h00", "unidade": "Cofre de backup", "resumo": "Alerta de escrita em staging investigado após o início do incidente.", "detalheTecnico": "O snapshot das 06h00 é preservado como evidência e não deve ser restaurado.", "atorOuConta": "Infra / TI", "papeisRelacionados": ["infra_ti", "soc_csirt"]},
+    {"id": "LOG-302", "rodada": 3, "timestamp": "09h14", "fonte": "Backup/VSS", "severidade": "Info", "hostOuServico": "Snapshot de 02/12 às 22h00", "unidade": "Cofre de backup", "resumo": "Cópia das 22h00 validada com hash íntegro e varredura limpa.", "detalheTecnico": "Cópia anterior ao acesso inicial das 02h18; perda estimada de 10 horas, dentro do RPO de 12 horas.", "atorOuConta": "Infra / TI e SOC / CSIRT", "papeisRelacionados": ["infra_ti", "soc_csirt"]},
+    {"id": "LOG-303", "rodada": 3, "timestamp": "09h15", "fonte": "Rede/AD", "severidade": "Crítico", "hostOuServico": "VPN / svc_backup_sync", "unidade": "Acesso remoto", "resumo": "Acesso inicial às 02h18 confirmado como vetor de entrada.", "detalheTecnico": "VPN com token legado sem MFA; loader kaonashi_upd.exe criado às 05h42 contaminou o snapshot das 06h00.", "atorOuConta": "SOC / CSIRT", "papeisRelacionados": ["soc_csirt", "infra_ti"]},
+    {"id": "LOG-304", "rodada": 3, "timestamp": "09h22", "fonte": "Backup/VSS", "severidade": "Alerta", "hostOuServico": "Snapshots das 06h00 e 22h00", "unidade": "Cofre de backup", "resumo": "Hashes e integridade das cópias comparados.", "detalheTecnico": "Snapshot das 06h00 retirado do plano de restauração; cópia de 02/12 às 22h00 selecionada.", "atorOuConta": "SOC / CSIRT", "papeisRelacionados": ["soc_csirt", "infra_ti"]},
+    {"id": "LOG-305", "rodada": 3, "timestamp": "09h35", "fonte": "Backup/VSS", "severidade": "Info", "hostOuServico": "Agenda", "unidade": "Quarentena", "resumo": "Restauração iniciada em ambiente isolado.", "detalheTecnico": "A cópia das 22h00 é a mais recente íntegra anterior à intrusão; a cópia offline de 01/12 às 22h00 é o plano alternativo.", "atorOuConta": "Infra / TI", "papeisRelacionados": ["infra_ti"]},
+    {"id": "LOG-306", "rodada": 3, "timestamp": "09h45", "fonte": "Aplicação/Agenda", "severidade": "Info", "hostOuServico": "Fila de contingência", "unidade": "Central e unidades", "resumo": "18 agendamentos ou alterações pós-backup mapeados para conciliação.", "detalheTecnico": "Reservas posteriores a 02/12 às 22h00 serão comparadas com a fila manual antes de liberar novas criações.", "atorOuConta": "Sistemas / GRC", "papeisRelacionados": ["grc", "continuidade"]},
+    {"id": "LOG-401", "rodada": 4, "timestamp": "10h52", "fonte": "Backup/VSS", "severidade": "Info", "hostOuServico": "Agenda restaurada", "unidade": "Quarentena", "resumo": "Restauração da cópia das 22h00 concluída com varredura limpa.", "detalheTecnico": "Ambiente permanece em somente leitura até validação e autorização da IR Lead.", "atorOuConta": "Infra / TI", "papeisRelacionados": ["infra_ti", "ir_lead"]},
+    {"id": "LOG-402", "rodada": 4, "timestamp": "10h59", "fonte": "Auditoria", "severidade": "Info", "hostOuServico": "Gateway de notificações", "unidade": "Central", "resumo": "Notificações continuam isoladas até a rotação das chaves SMTP e API.", "detalheTecnico": "Não reativar notificações antes da troca e validação das credenciais.", "atorOuConta": "Infra / TI", "papeisRelacionados": ["infra_ti", "soc_csirt"]},
+    {"id": "LOG-403", "rodada": 4, "timestamp": "11h00", "fonte": "Aplicação/Agenda", "severidade": "Info", "hostOuServico": "Consulta da Agenda", "unidade": "Central", "resumo": "Consulta liberada em somente leitura em T+3h.", "detalheTecnico": "Retorno dentro do RTO de 4 horas; criação de reservas segue condicionada à conciliação da fila.", "atorOuConta": "IR Lead", "papeisRelacionados": ["ir_lead", "continuidade", "grc"]},
 ]
 
 
@@ -286,6 +235,29 @@ def apply_action(
             raise HTTPException(status_code=422, detail="Rodada inválida.")
         state["rodadaAtual"] = new_round
         _services_for_round(state, new_round)
+        if new_round == 2 and not any(
+            item.get("id") == "CTG-201" for item in state["filaContingencia"]
+        ):
+            state["filaContingencia"].extend([
+                {
+                    "id": "CTG-201", "pacienteId": "PAC-4901", "pacienteIniciais": "D.A.P.",
+                    "exame": "Tomografia Computadorizada", "unidade": "Unidade Centro",
+                    "data": "2026-12-03", "horario": "10:00", "prioridade": "Urgente",
+                    "responsavelPapel": "continuidade", "responsavelNome": "Integrante 4 (Continuidade)",
+                    "estadoReserva": "Solicitado", "marcadoParaConciliacao": True,
+                    "observacoes": "Paciente em protocolo oncológico; aguarda retorno da recepção Centro.",
+                    "criadoEm": "08:34",
+                },
+                {
+                    "id": "CTG-202", "pacienteId": "PAC-4908", "pacienteIniciais": "S.M.R.",
+                    "exame": "Ecocardiograma Doppler", "unidade": "Unidade Jardins",
+                    "data": "2026-12-03", "horario": "11:00", "prioridade": "Prioritário",
+                    "responsavelPapel": "continuidade", "responsavelNome": "Integrante 4 (Continuidade)",
+                    "estadoReserva": "Confirmado com unidade", "marcadoParaConciliacao": True,
+                    "observacoes": "Vaga confirmada por telefone com supervisão de enfermagem Jardins.",
+                    "criadoEm": "08:41",
+                },
+            ])
         if not any(item.get("id") == f"TL-ROUND-{new_round}" for item in state["linhaTempo"]):
             state["linhaTempo"].extend(
                 {
@@ -536,6 +508,7 @@ def apply_action(
         "papelRelacionado": exercise_role,
     })
 
+    state["linhaTempo"].sort(key=lambda event: event["horarioSimulado"][:5])
     persist_run_state(db, run, state, ROUND_TIMES)
     _append_audit(
         db,

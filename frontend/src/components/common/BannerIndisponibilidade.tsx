@@ -33,10 +33,10 @@ export const BannerIndisponibilidade: React.FC<BannerIndisponibilidadeProps> = (
         : 'Centro e Jardins afetadas. Aguardando ativação da contingência.';
     }
     if (bloqueioTotal && rodadaAtual === 3) {
-      return 'Backup 06h00 sob suspeita. Contingência manual segue ativa.';
+      return 'Snapshot 06h00 sob suspeita; cópia das 22h00 em validação.';
     }
     if (bloqueioTotal && rodadaAtual === 4) {
-      return 'Restore pronto. Aguardando validação da equipe no Painel.';
+      return 'Restauração em quarentena. Aguardando validação antes da leitura.';
     }
     if (contexto === 'novo') {
       return `Novas reservas bloqueadas até conciliar ${pendentesConciliacao} item(ns) da contingência.`;

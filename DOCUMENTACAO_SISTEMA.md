@@ -107,19 +107,45 @@ e aplicar as migrações.
 
 ### 3.3 Exercício tabletop
 
-As rodadas e os horários ficam definidos na configuração do cenário:
+O cenário está alinhado aos marcos da versão V1.2 do plano. T+0 é a detecção da
+indisponibilidade da Agenda, às 08h00:
 
 | Marco | Horário simulado |
 |---|---:|
-| Preparação | 07h59 |
+| Abertura / operação normal | 07h30 |
 | Rodada 1 — Detecção / T+0 | 08h00 |
-| Rodada 2 — Impacto / T+4h | 12h00 |
-| Rodada 3 — Backup / T+12h | 20h00 |
-| Rodada 4 — Retomada / T+48h | 08h00 |
+| Rodada 2 — Aumento do impacto / T+30min | 08h30 |
+| Rodada 3 — Suspeita sobre o backup / T+1h15 | 09h15 |
+| Rodada 4 — Retomada / T+3h | 11h00 |
 
-O cenário também inclui eventos posteriores como a liberação do banco em T+52h e
-do sistema de agenda em T+56h. Esses horários são relógios **simulados** do
-exercício, não datas de execução do servidor.
+O caso se passa em 3 de dezembro de 2026, nas quatro unidades fictícias da Rede
+Ponte Saúde. Os marcos T+ são relativos à detecção às 08h00. O acesso inicial
+ocorre às 02h18 pela VPN, com a conta
+`svc_backup_sync` e token legado sem MFA. O carregador `kaonashi_upd.exe` é
+deixado às 05h42, contaminando o snapshot das 06h00. A conta faz logon
+interativo em `SRV-AGD-01` às 07h58 e a Agenda fica indisponível às 08h00.
+
+Na contenção, o bloqueio de SMB 445/TCP deveria ocorrer até 08h15 (T+15min),
+mas acontece às 08h32 (T+32min). Centro e Jardins já haviam sido atingidas às
+08h26; Pinheiros e Santana são isoladas preventivamente. A contingência manual
+é ativada às 08h30, no limite da meta de 30 minutos.
+
+Na investigação, o snapshot suspeito das 06h00 é preservado e não restaurado.
+A cópia de 02/12 às 22h00 é validada como íntegra e escolhida para recuperação:
+a perda estimada de 10 horas fica dentro do RPO de 12 horas. A cópia offline de
+01/12 às 22h00 permanece como alternativa, com 34 horas de agenda a reconciliar
+se for necessária. A consulta é liberada em somente leitura às 11h00 (T+3h),
+dentro do RTO de 4 horas (limite às 12h00); novas reservas aguardam a
+conciliação da fila e as notificações permanecem isoladas até a rotação das
+chaves SMTP e API. A política simulada proíbe pagar o resgate ou acessar o
+portal do atacante.
+
+As quatro ações corretivas iniciais refletem o plano: MFA na VPN e restrição de
+logon interativo de `svc_backup_sync` (10/12/2026); bloqueio EDR à exclusão de
+cópias de sombra (08/12/2026); protocolo de conciliação da fila (15/12/2026);
+e bloqueio SMB por padrão com inventário de estações (17/12/2026). Horários,
+logs e evidências do cenário são injeções tabletop, não telemetria de uma rede
+real.
 
 Durante o tabletop, a equipe pode registrar decisões e justificativas, aprovar
 decisões conforme o papel, ativar contingência, atualizar notificações, acompanhar
@@ -132,7 +158,25 @@ banco ao criar a execução. Mudanças feitas durante o exercício são persisti
 Reiniciar cria uma **nova execução** baseada no cenário inicial, em vez de
 reaproveitar como se fosse uma continuação a execução anterior.
 
-### 3.4 Ata
+### 3.4 Aderência ao plano 
+
+**Aderência estimada como simulador tabletop: 7/10.** O cronograma, os principais
+eventos, os tempos observados, os backups e as ações corretivas refletem o
+o plano. A nota avalia a cobertura do exercício no software; não significa que a
+aplicação execute os controles de segurança ou substitua os procedimentos
+operacionais descritos no plano.
+
+| Tema do plano | Cobertura no sistema |
+|---|---|
+| Cronologia e resposta | As quatro rodadas e a abertura às 07h30 apresentam os marcos da V1.2, com valores T+ relativos à detecção das 08h00. |
+| Detecção e contenção | Os eventos simulam o acesso inicial, a conta de serviço, o snapshot contaminado, o avanço SMB e o isolamento das quatro unidades. O atraso de 08h32 contra a meta de 08h15 fica registrado, mas o sistema não cronometra nem aplica o bloqueio de rede. |
+| Continuidade e unidades | Na rodada de impacto, o cenário carrega dois casos de contingência de exemplo, e a fila permite confirmação e conciliação; os agendamentos identificam a unidade. O estado de disponibilidade, porém, é global; não existe painel operacional separado para isolar/liberar cada unidade. A fila não contém os 18 registros pós-backup do plano. |
+| Backup, RTO e RPO | O painel compara as três cópias, registra a perda de 10 horas frente ao RPO de 12 horas e condiciona a consulta somente leitura à validação dos critérios. As metas são apresentadas para decisão; não há contagem regressiva nem restauração real de backup. |
+| Retomada e pendências | O cenário libera consulta às 11h00 e mantém reservas dependentes da conciliação. A aplicação suporta registrar e conciliar itens, mas não executa rotação real das chaves SMTP/API nem valida serviços externos. |
+| Ações corretivas | As quatro ações, seus responsáveis, prazos e formas de verificação são carregadas no exercício e podem ser acompanhadas manualmente. |
+| Evidências e integração | Participantes registram decisões, logs e anexos. Não há integração com VPN, AD, EDR, SIEM, firewall, cofre de backup ou gateway de notificações; os dados são roteirizados para a simulação. |
+
+### 3.5 Ata
 
 A ata pode ser exportada em Markdown ou JSON. A opção de impressão abre o diálogo
 do navegador; para PDF, escolha **Salvar como PDF**. O sistema não gera um PDF

@@ -23,8 +23,6 @@ coverage/
 
 # Runtime data and local files.
 backend/.data/
-.vercel/
-.aistudio/
 *.log
 .DS_Store
 Thumbs.db
