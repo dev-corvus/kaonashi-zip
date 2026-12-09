@@ -7,7 +7,7 @@ eventos simulados, contingência, evidências e ações corretivas.
 > **Uso educacional:** não executa nem detecta ransomware real e não deve receber
 > dados reais de pacientes, credenciais ou documentos clínicos.
 
-## Exercício alinhado ao plano V1.2
+## Exercício alinhado ao plano
 
 O caso se passa em 3 de dezembro de 2026, nas quatro unidades fictícias da Rede
 Ponte Saúde. A central abre às 07h30 e o ataque torna a Agenda indisponível às
@@ -36,10 +36,8 @@ isoladas até a rotação das chaves SMTP/API. A política do exercício é não
 o resgate nem acessar o portal do atacante.
 
 **Aderência estimada como tabletop: 7/10.** O cronograma e os principais fatos
-da V1.2 são representados no cenário, mas os horários não são cronômetros
-operacionais e as ações não controlam infraestrutura real. O sistema não se
-integra a VPN, AD, EDR, SIEM, firewall, backups ou gateway de notificações; a
-disponibilidade é global, sem estado individual por unidade. A documentação
+do plano são representados no cenário, mas as ações não controlam infraestrutura real. O sistema não se
+integra a VPN, AD, EDR, SIEM, firewall, backups ou gateway de notificações; a disponibilidade é global, sem estado individual por unidade. A documentação
 detalha os demais pontos de cobertura e limites.
 
 ## Funcionalidades

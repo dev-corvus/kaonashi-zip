@@ -158,11 +158,11 @@ banco ao criar a execução. Mudanças feitas durante o exercício são persisti
 Reiniciar cria uma **nova execução** baseada no cenário inicial, em vez de
 reaproveitar como se fosse uma continuação a execução anterior.
 
-### 3.4 Aderência ao plano V1.2
+### 3.4 Aderência ao plano 
 
 **Aderência estimada como simulador tabletop: 7/10.** O cronograma, os principais
-eventos, os tempos observados, os backups e as ações corretivas agora refletem a
-V1.2. A nota avalia a cobertura do exercício no software; não significa que a
+eventos, os tempos observados, os backups e as ações corretivas refletem o
+o plano. A nota avalia a cobertura do exercício no software; não significa que a
 aplicação execute os controles de segurança ou substitua os procedimentos
 operacionais descritos no plano.
 
@@ -175,9 +175,6 @@ operacionais descritos no plano.
 | Retomada e pendências | O cenário libera consulta às 11h00 e mantém reservas dependentes da conciliação. A aplicação suporta registrar e conciliar itens, mas não executa rotação real das chaves SMTP/API nem valida serviços externos. |
 | Ações corretivas | As quatro ações, seus responsáveis, prazos e formas de verificação são carregadas no exercício e podem ser acompanhadas manualmente. |
 | Evidências e integração | Participantes registram decisões, logs e anexos. Não há integração com VPN, AD, EDR, SIEM, firewall, cofre de backup ou gateway de notificações; os dados são roteirizados para a simulação. |
-
-Para representar o caso com fidelidade, inicie uma **nova execução** após a
-atualização. Execuções já persistidas mantêm seu histórico e não são reescritas.
 
 ### 3.5 Ata
 
