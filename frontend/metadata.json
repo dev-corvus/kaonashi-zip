@@ -1,0 +1,8 @@
+{
+  "name": "Ponte Saúde — Exercício Kaonashi",
+  "description": "Simulador de resposta a incidentes cibernéticos (ransomware Kaonashi) integrado à Agenda de Exames e Contingência da Ponte Saúde.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
