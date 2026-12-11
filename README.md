@@ -86,10 +86,18 @@ O comando `lint` executa `tsc --noEmit` (checagem de tipos TypeScript).
 
 ## Equipe técnica
 
-| Foto | Integrante | Papel no exercício |
-|---|---|---|
-| ![Alex Furukawa](./frontend/assets/images/icons/equipe_tecnica/IMG_20261208_190404.png) | **Alex Furukawa** | IR Lead — coordenação da crise e autorização da retomada. |
-| ![Eliane Lunguinho](./frontend/assets/images/icons/equipe_tecnica/Eliane.jpeg) | **Eliane Lunguinho** | Sistemas / GRC — evidências, LGPD, linha do tempo e ata. |
-| ![Eutico Setes](./frontend/assets/images/icons/equipe_tecnica/Eutico.jpeg) | **Eutico Setes** | SOC / CSIRT — detecção, análise e contenção. |
-| ![Joana Geronimo](./frontend/assets/images/icons/equipe_tecnica/joana.jpeg) | **Joana Geronimo** | Continuidade — operação clínica e fila de contingência. |
-| ![Leandro Gois](./frontend/assets/images/icons/equipe_tecnica/Leandro.jpeg) | **Leandro Gois** | Infra / TI — rede, contas e restauração de backup. |
+| Foto | Integrante | Papel & Atuação na Resposta (08h00–11h00) | LinkedIn | GitHub |
+
+| :---: | :--- | :--- | :---: | :---: |
+
+| <img src="./frontend/assets/images/icons/equipe_tecnica/IMG_20261208_190404.png" width="60" height="60" alt="Alex Furukawa" /> | **Alex Furukawa** | **IR Lead (Gestão de Crise):** Coordenação geral desde as 08h00, classificação S1, sala de crise fora do domínio e validação da retomada às 11h00. | ![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff) | ![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white) |
+
+| <img src="./frontend/assets/images/icons/equipe_tecnica/Eliane.jpeg" width="60" height="60" alt="Eliane Lunguinho" /> | **Eliane Lunguinho** | **Sistemas / GRC (Evidências e Ata):** Cadeia de custódia (logs AD, SIEM/EDR, hashes), conformidade LGPD, Ata das 4 rodadas e plano de ação (`ACT-01` a `ACT-04`). | ![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff) | ![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white) |
+
+| <img src="./frontend/assets/images/icons/equipe_tecnica/Eutico.jpeg" width="60" height="60" alt="Eutico Setes" /> | **Eutico Setes** | **SOC / CSIRT (Detecção e Contenção):** Triagem EDR/SIEM, análise de IOCs (`.kaonashi`, `vssadmin`), detecção de movimento lateral SMB (`445/TCP`) às 08h30 e contenção. | ![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff) | ![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white) |
+
+| <img src="./frontend/assets/images/icons/equipe_tecnica/joana.jpeg" width="60" height="60" alt="Joana Geronimo" /> | **Joana Geronimo** | **Continuidade (Contingência Clínica):** Ativação do agendamento manual em até 30 min para exames prioritários, coordenação das 4 unidades e conciliação pós-retomada. | [![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff)](https://www.linkedin.com/in/joana-geronimo-b47776186/) | [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/JoanaGeronimo) |
+
+| <img src="./frontend/assets/images/icons/equipe_tecnica/Leandro.jpeg" width="60" height="60" alt="Leandro Gois" /> | **Leandro Gois** | **Infra / TI (Backups e Restauração):** Isolamento de VLANs e bloqueio SMB (`445/TCP`), bloqueio da conta `svc_backup_sync`, auditoria do snapshot de 06h00 e restore via backup íntegro das 22h00. | [![LinkedIn](https://custom-icon-badges.demolab.com/badge/%20-0A66C2?logo=linkedin-white&logoColor=fff)](https://www.linkedin.com/in/leandro-gois/) | [![GitHub](https://img.shields.io/badge/%20-%23121011.svg?logo=github&logoColor=white)](https://github.com/leandro-gois) | 
+
+
