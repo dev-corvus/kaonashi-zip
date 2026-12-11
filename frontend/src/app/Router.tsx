@@ -39,6 +39,14 @@ const RotaAdministrador: React.FC<{ children: React.ReactNode }> = ({
   return <>{children}</>;
 };
 
+const RotaRaiz: React.FC = () => {
+  const { estaAutenticado, usuarioAtual } = useAuth();
+  if (!estaAutenticado) {
+    return <LoginPage />;
+  }
+  return <Navigate to={getHomePath(usuarioAtual)} replace />;
+};
+
 const RotaInicial: React.FC = () => {
   const { usuarioAtual } = useAuth();
   return <Navigate to={getHomePath(usuarioAtual)} replace />;
@@ -48,6 +56,7 @@ export const AppRouter: React.FC = () => {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<RotaRaiz />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/cadastro" element={<CadastroPage />} />
         <Route
@@ -57,7 +66,6 @@ export const AppRouter: React.FC = () => {
             </RotaProtegida>
           }
         >
-          <Route path="/" element={<RotaInicial />} />
           <Route path="/agenda" element={<AgendaListaPage />} />
           <Route path="/agenda/novo" element={<NovoAgendamentoPage />} />
           <Route path="/agenda/:id" element={<AgendamentoDetalhesPage />} />
