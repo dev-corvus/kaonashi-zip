@@ -119,37 +119,25 @@ avaliações jurídica/LGPD ainda não têm rotas próprias.
 Requer Python 3.11 ou superior e PostgreSQL local disponível.
 
 1. Abra um terminal na pasta `backend`.
-2. Crie o ambiente e instale as dependências:
 
-   ```powershell
-   py -3 -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   python -m pip install -r requirements.txt
-   Copy-Item .env.example .env
-   ```
-
-3. Ajuste `DATABASE_URL` para o PostgreSQL local e gere uma chave JWT com:
+2. Ajuste `DATABASE_URL` para o PostgreSQL local e gere uma chave JWT com:
 
    ```powershell
    python -c "import secrets; print(secrets.token_urlsafe(48))"
    ```
 
-4. Aplique as migrações e provisione o primeiro Administrador:
+3. Aplique as migrações e provisione o primeiro Administrador:
 
    ```powershell
    alembic upgrade head
    python -m app.cli bootstrap-admin
    ```
 
-5. Inicie a API:
+4. Inicie a API:
 
    ```powershell
    python -m uvicorn app.main:app --reload
    ```
-
-No VS Code, selecione `backend\.venv` como interpretador Python e execute o
-comando no terminal integrado com diretório atual `backend`.
-
 Em outro terminal, na pasta `frontend`, configure opcionalmente
 `VITE_API_BASE_URL=http://localhost:8000/api/v1` em `.env.local` e execute
 `bun run dev`.
